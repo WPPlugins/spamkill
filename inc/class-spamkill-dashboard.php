@@ -36,9 +36,16 @@ class SpamKillDashboard
 
     function render_widget()
     {
+        global $spamkill_review_prompt;
+
         echo wp_kses_post(SpamKillBlockedCounts::widget_html());
         echo wp_kses_post(SpamKill_Settings::protection_status_html(false, false));
 ?>
+        <?php if ($spamkill_review_prompt instanceof SpamKillReviewPrompt && $spamkill_review_prompt->widget_link_due()) : ?>
+            <p style="margin: 8px 0 0; color: #646970;">
+                Enjoying SpamKill? <a href="<?php echo esc_url(SpamKillReviewPrompt::REVIEW_URL); ?>" target="_blank" rel="noopener">Leave a review on WordPress.org</a>.
+            </p>
+        <?php endif; ?>
         <?php if (SpamKill::is_free_mode()) : ?>
             <p style="margin: 12px 0 0; padding-top: 12px; border-top: 1px solid #f0f0f1;">
                 Comments &amp; reviews are covered free.

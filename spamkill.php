@@ -1,10 +1,10 @@
 <?php
 
 /**
- * Plugin Name:       SpamKill – No-CAPTCHA, No-Signup Anti-Spam & Spam Protection for Comments & Reviews for WooCommerce
+ * Plugin Name:       SpamKill – Anti-Spam for Comments & Reviews for WooCommerce
  * Plugin URI:        https://www.spamkill.co
- * Description:       Anti-spam & spam protection for comments and WooCommerce reviews. No CAPTCHA, no signup, no API key. Just activate. 99.9% accurate, free forever.
- * Version:           3.0.0
+ * Description:       Free Akismet alternative: invisible anti-spam for comments & WooCommerce reviews. No CAPTCHA, no signup, no API key. Free for commercial sites.
+ * Version:           3.0.1
  * Requires at least: 5.9
  * Requires PHP:      7.2
  * Author:            SpamKill
@@ -30,7 +30,7 @@ if (defined('SPAMKILL_VERSION')) return;
 /**
  * Useful Definitions.
  */
-define('SPAMKILL_VERSION', '3.0.0');
+define('SPAMKILL_VERSION', '3.0.1');
 define('SPAMKILL_DIR', __DIR__);
 define('SPAMKILL_URI', plugin_dir_url(__FILE__));
 define('SPAMKILL_BASE', plugin_basename(__FILE__));
@@ -94,7 +94,7 @@ require_once(SPAMKILL_DIR . '/inc/class-spamkill-welcome.php');
 $spamkill_welcome = new SpamKillWelcome();
 
 /**
- * Milestone review request (50 / 500 blocked).
+ * Milestone review request (10 / 100 / 1,000 blocked).
  */
 require_once(SPAMKILL_DIR . '/inc/class-spamkill-review-prompt.php');
 $spamkill_review_prompt = new SpamKillReviewPrompt();
@@ -223,6 +223,8 @@ function spamkill_uninstall()
 	// Global (network-wide) user meta.
 	delete_metadata('user', 0, SpamKillReviewPrompt::DONE_META, '', true);
 	delete_metadata('user', 0, SpamKillReviewPrompt::LATER_META, '', true);
+	delete_metadata('user', 0, SpamKillReviewPrompt::LATER_TIME_META, '', true);
+	delete_metadata('user', 0, SpamKillReviewPrompt::LATER_COUNT_META, '', true);
 	delete_metadata('user', 0, SpamKillFreemiumNotice::SNOOZE_META, '', true);
 	delete_metadata('user', 0, SpamKillFreemiumNotice::DISMISS_META, '', true);
 	delete_metadata('user', 0, SpamKillDashboard::COMMENTS_DISMISS_META, '', true);
